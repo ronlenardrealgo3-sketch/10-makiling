@@ -1,0 +1,227 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDIHS - Santo Domingo Integrated High School</title>
+    <style>
+        /* General Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background-color: #f0f0f0;
+        }
+
+        /* Header Section */
+        header {
+            background-color: #7e6bc4; 
+            color: white;
+            text-align: center;
+            padding: 30px 10px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1em;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #1a237e;
+            padding: 10px 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-size: 0.9em;
+            font-family: sans-serif;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content Layout */
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 600px;
+            width: 100%;
+        }
+
+        .content-row {
+            display: flex;
+            width: 100%;
+        }
+
+        .top-section {
+            height: 250px;
+        }
+
+        .sidebar-links {
+            width: 30%;
+            background-color: #cfd8dc;
+            padding: 20px;
+        }
+
+        .sidebar-links ul {
+            list-style-type: none;
+        }
+
+        .sidebar-links li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-links a {
+            color: #3f51b5; 
+            text-decoration: underline;
+            font-size: 0.9em;
+            cursor: pointer;
+        }
+
+        .white-space {
+            width: 70%;
+            background-color: white;
+            padding: 20px;
+        }
+
+        /* Bottom Row */
+        .profile-section {
+            display: flex;
+        }
+
+        .purple-block {
+            width: 30%;
+            background-color: #311b92;
+            min-height: 200px;
+        }
+
+        .profile-text {
+            width: 70%;
+            background-color: #e0e0e0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .profile-text h2 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .profile-text p {
+            line-height: 1.5;
+            font-size: 0.95em;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #311b92; 
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.7em;
+            width: 100%;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2em; }
+            .sidebar-links a { font-size: 0.8em; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SDIHS</h1>
+        <p>Santo Domingo Integrated High School</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="1st quarter.html">First Quarter</a>
+        <a href="2nd quarter.html">Second Quarter</a>
+        <a href="profile.html">about</a>
+    </nav>
+
+    <div class="container">
+        
+        <div class="content-row top-section">
+            <div class="sidebar-links">
+                <ul>
+                    <li><a onclick="loadContent('home')">School Profile</a></li>
+                    <li><a onclick="loadContent('jhs')">JHS</a></li>
+                    <li><a onclick="loadContent('shs')">SHS</a></li>
+                </ul>
+            </div>
+
+            <div class="white-space">
+                <div id="content">
+                    <!-- Default content -->
+                    <h2>School Profile</h2>
+                    <p>Santo Domingo Integrated High School founded in 1971.<br>
+                    It is located at Barangay Santo Domingo, City of Santa Rosa, Laguna.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-row profile-section">
+            <div class="purple-block"></div>
+
+            <div class="profile-text">
+                <h2>School Profile</h2>
+                <p>Santo Domingo Integrated High School founded in 1971.<br>
+                It is located at Barangay Santo Domingo, City of Santa Rosa, Laguna.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>ronlenardrealgo3@gmail.com | 0928 390 5299</p>
+    </footer>
+
+    <script>
+        function loadContent(section) {
+            const content = document.getElementById('content');
+
+            if (section === 'home') {
+                content.innerHTML = `
+                    <h2>School Profile</h2>
+                    <h3>Mission</h3>
+                    <p>We dream of ...</p>
+                `;
+            }
+
+            else if (section === 'shs') {
+                content.innerHTML = `
+                    <h2>SHS</h2>
+                    <p>... contents for senior high school students ...</p>
+                `;
+            }
+
+            else if (section === 'jhs') {
+                content.innerHTML = `
+                    <h2>JHS</h2>
+                    <p>... contents for junior high school students ...</p>
+<a href="Durant.html">1Durant</a>
+<a href="castro.html">2castro</a>
+<a href="angles.html">3angles</a>
+                `;
+            }
+        }
+    </script>
+
+</body>
+</html>
